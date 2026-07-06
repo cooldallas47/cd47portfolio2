@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>My Website</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <header></header>
+        
+        <div id="box">
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <p>Text for more details:</p>
+            <p>Phone: 214-668-4727</p>
+        </div>
+         <div id="box2">
+            <h3>Choose Your Plan</h3>
+            <ul>
+                <li>Basic ($20): 1 Page Website – Perfect for a clean landing page.</li>
+                <li>Casual ($60): 3 Pages – Great for a home, about, and services layout.</li>
+                <li>Business (<del class="strike-red">$100</del>) <span class="price-glow">($85)</span>: 5 Pages – Our Best Value! Save big per page.</li>
+                <li>Special: contact me for custom builds, system integration, or anything unique.</li>
+            </ul>
+        </div>
+          <div id="box3">
+            <p>When you need a website, you don't want to wait weeks to see results. I specialize in fast, efficient web development that gets your business online without the endless delays. In fact, this entire website you are looking at right now only took a few hours to build from scratch. >
+That is exactly what you can expect when working with me: quick turnaround times, streamlined communication, and a stunning, high-performing site ready to launch in record time. Your time is valuable—let's build your digital storefront at the speed of your business.
+            </p> 
+        </div>
+    </body>
+    <script>
+        // Fade transition on navigation
+        document.querySelectorAll('.navbar a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                // Don't prevent default for same page
+                if (href === window.location.pathname.split('/').pop() || href === 'services.html' && window.location.pathname.endsWith('/')) {
+                    return;
+                }
+                e.preventDefault();
+                
+                // Add fade-out class to box1 only
+                document.querySelector('#box').classList.add('fade-out');
+                
+                // Navigate after animation completes
+                setTimeout(() => {
+                    window.location.href = href;
+                }, 800);
+            });
+        });
+    </script>
+</html>
